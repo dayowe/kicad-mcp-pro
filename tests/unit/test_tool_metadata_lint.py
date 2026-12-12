@@ -135,6 +135,17 @@ async def test_reviewed_file_backed_readonly_tools_have_mcp_discovery_hints() ->
 
 
 @pytest.mark.anyio
+async def test_pcb_net_inspector_advertises_readonly_to_hosts() -> None:
+    """Net inspection reads live or file-backed data without changing the board."""
+    published = {tool.name: tool for tool in await build_server("pcb_only").list_tools()}
+    annotations = published["pcb_net_inspector"].annotations
+    assert annotations is not None
+    assert annotations.read_only_hint is True
+    assert annotations.idempotent_hint is True
+    assert annotations.destructive_hint is not True
+
+
+@pytest.mark.anyio
 async def test_schematic_inspection_tools_advertise_readonly_to_hosts() -> None:
     """Read-only schematic inspection should not trigger false write warnings."""
     names = {

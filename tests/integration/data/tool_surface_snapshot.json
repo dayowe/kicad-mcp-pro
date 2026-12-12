@@ -4092,7 +4092,7 @@
     "destructive": false,
     "experimental": false,
     "headless": true,
-    "idempotent": false,
+    "idempotent": true,
     "name": "pcb_net_inspector",
     "open_world": false,
     "profiles": [
@@ -4114,7 +4114,7 @@
       "read_only_inspection",
       "release_manager"
     ],
-    "read_only": false,
+    "read_only": true,
     "requires_kicad_running": false
   },
   {
