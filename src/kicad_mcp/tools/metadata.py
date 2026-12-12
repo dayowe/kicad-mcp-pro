@@ -52,10 +52,16 @@ _READ_ONLY_TOOL_NAMES = frozenset(
     {
         "dfm_run_manufacturer_check",
         "lib_verify_component_contract",
+        "pcb_check_creepage_clearance",
         "pcb_net_inspector",
         "pcb_visual_qa",
+        "project_assess_edit_impact",
         "project_design_workflow",
+        "project_validate_design_spec",
         "route_plan_between_pads",
+        "route_plan_coupled_differential_pair",
+        "route_plan_one_through_via",
+        "route_plan_straight_differential_pair",
         "sch_visual_qa",
         "sim_run_physics_reference",
     }
